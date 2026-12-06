@@ -63,3 +63,71 @@ GNU General Public License v3.0 or later。
 源码与构建脚本：<https://github.com/qwdafcrsaf/VersionSwap>
 
 按 GPL-3.0 分发时须同时提供对应源码，详见仓库内 `NOTICE.md`。
+
+---
+
+# VersionSwap
+
+**One 26.1.2 client, any server from 1.8 to 26.3.**
+
+Your client version stays fixed. When you connect, the mod translates the protocol step by step to match whatever version the server runs — no second instance, no juggling launcher profiles.
+
+## What it does
+
+Minecraft requires the client and server protocol versions to match; one version off and you can't get in. VersionSwap inserts a translation layer on the client side: incoming packets are rewritten into something 26.1.2 understands, outgoing packets into something the server understands.
+
+```
+Your client 26.1.2  <->  translation layer  <->  server (1.8 / 1.16.5 / 1.20.1 / 26.3 ...)
+```
+
+Supported range:
+
+| Server version | Notes |
+|---|---|
+| 1.8 - 26.3 | full protocol chain, converted step by step |
+| 1.7.10 and older (Beta / Alpha / Classic) | handled by the legacy module |
+
+> 26.1.2 -> 26.3 is the only combination tested over long sessions. Other versions use the same chain but have not been individually verified; bug reports are welcome.
+
+## Usage
+
+1. Drop the jar into `.minecraft/mods`
+2. Launch the game
+3. Multiplayer → version button in the top-right → pick the server's version, or leave it on "Auto" to match the server at join time
+
+To override the version for a single server: **Multiplayer → Edit Server → Version**. Global settings are untouched.
+
+## Interface
+
+- Card-grid version picker with search, scroll wheel and responsive columns for narrow windows
+- Liquid-glass styling, works with ReGlass and similar glass packs
+- Per-server version override, first entry is "Auto (follow global)"
+- No networking features, no telemetry, no update checker
+
+## Requirements
+
+| | |
+|---|---|
+| Minecraft | 26.1.2 (client only) |
+| Fabric Loader | >= 0.20.1 |
+| Java | >= 25 |
+| Fabric API | required |
+
+Nothing needs to be installed on the server — this is a client-side mod.
+
+## Known limitations
+
+- Fabric only, no Forge / NeoForge
+- Only the 26.1.2 client is supported (this is not "any client to any server")
+- Bedrock connections are not supported (removed)
+- Very old servers degrade to their protocol capabilities — no offhand, no shields, etc.
+
+## License & credits
+
+GNU General Public License v3.0 or later.
+
+This mod is an open-source derivative work. The protocol engine originates from the [ViaVersion](https://github.com/ViaVersion/ViaVersion) team's projects (ViaFabricPlus / ViaVersion / ViaBackwards / ViaLegacy / ViaAprilFools); copyright remains with the original authors.
+
+Source and build scripts: <https://github.com/qwdafcrsaf/VersionSwap>
+
+Distributing under GPL-3.0 requires making the corresponding source available — see `NOTICE.md` in the repository.

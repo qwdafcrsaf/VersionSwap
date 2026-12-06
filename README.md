@@ -66,3 +66,74 @@ NOTICE.md                    上游归属声明
 GNU General Public License v3.0 or later，见 [LICENSE](LICENSE)。
 
 本模组是衍生作品，协议引擎源自 ViaVersion 团队的开源项目，版权归原作者所有，详见 [NOTICE.md](NOTICE.md)。
+
+---
+
+# VersionSwap (English)
+
+A Fabric mod that lets a **Minecraft 26.1.2** client join servers running **any version from 1.8 to 26.3**.
+
+The client stays on 26.1.2; the mod translates the protocol to match the server, automatically or by manual selection. The full chain covers `1.8 → … → 26.1 → 26.2 → 26.3`; 1.7.10 and older (including Beta / Alpha / Classic) are handled by the legacy module.
+
+The downgrade direction (server newer than client) fixes several gaps the upstream converters don't cover: login packet UUIDs, chunk light data, and registry formats (biome / trim_material).
+
+## Supported server versions
+
+| Server version | Notes |
+|---|---|
+| 1.8 – 26.3 | full protocol chain, converted step by step |
+| 1.7.10 and older (Beta / Alpha / Classic) | handled by the legacy module |
+
+26.1.2 → 26.3 has been tested over long sessions; other versions use the same chain but have not been individually verified.
+
+## Requirements
+
+| | |
+|---|---|
+| Minecraft | 26.1.2 |
+| Fabric Loader | >= 0.20.1 |
+| Java | >= 25 |
+| Fabric API | required |
+
+## Installation
+
+1. Drop `dist/VersionSwap-26.1.2.jar` into `.minecraft/mods`
+2. Launch the game
+3. Multiplayer → pick the server's version in the version picker (or leave it on "Auto")
+
+Per-server override: Multiplayer → Edit Server → Version.
+
+## Features
+
+- **1.8 – 26.3 interoperability**: one 26.1.2 client, any server version; 1.7.10 and older via legacy
+- Version picker: card grid, search, scroll wheel, responsive layout for narrow windows
+- Per-server version override (global setting untouched)
+- Fixes for joining newer servers (26.3): login packet, chunk light data, registry formats (biome / trim_material)
+- No networking features, no telemetry, no update checker
+
+## Layout
+
+```
+dist/                        built jar
+src/main/java/versionswap/   code written for this repo (UI + three mixins)
+tools/                       build and transformation scripts (Python / Java)
+LICENSE                      GPL-3.0
+NOTICE.md                    upstream attribution
+```
+
+## About the source
+
+**This repository is not built from source.** The jar is produced by transforming the bytecode of the upstream artifacts and injecting hand-written classes. `tools/` holds every transformation script; `src/` holds the Java code added by this repo.
+
+The "corresponding source" therefore consists of two parts:
+
+1. the source of upstream [ViaFabricPlus](https://github.com/ViaVersion/ViaFabricPlus) and its dependencies (ViaVersion / ViaBackwards / ViaLegacy / ViaAprilFools), under GPL-3.0;
+2. the transformation scripts and new code in `tools/` and `src/` of this repo.
+
+Both must be provided when distributing this mod under GPL-3.0.
+
+## License
+
+GNU General Public License v3.0 or later, see [LICENSE](LICENSE).
+
+This mod is a derivative work. The protocol engine originates from the ViaVersion team's open-source projects; copyright remains with the original authors. See [NOTICE.md](NOTICE.md).
