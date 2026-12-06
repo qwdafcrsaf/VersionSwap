@@ -31,6 +31,7 @@
 | `trim_material` 字段改名 | 保留 `palette_id` 交给协议层转换，缺失时用 `asset_name` 反推兜底 |
 | `light_update` 在 bundle 内长度错位导致断线 | `MixinLightDiag` 校验失败时原地改写为合法空光照包 |
 | 登录包 UUID 可选字段解析异常 | `Protocol26_2To26_1` 中读取失败返回 null |
+| 注册表同步时同一 key 注册两次（如 `minecraft:badlands`）导致断线 | `MixinMappedRegistry` 在注册前查重，已绑定值的重复项跳过 |
 
 ## 已知问题
 
